@@ -80,13 +80,14 @@
   function showBanner() {
     var bar = document.createElement('div'); bannerEl = bar;
     bar.setAttribute('role', 'dialog'); bar.setAttribute('aria-label', 'הסכמה למדידת שימוש');
-    bar.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#0d1f14;color:#eef4ea;padding:14px 18px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-family:inherit;font-size:14px;border-top:1px solid #2c4a33;direction:rtl';
+    bar.style.cssText = 'position:fixed;inset-inline:0;bottom:0;z-index:9999;background:#0d1f14;color:#eef4ea;padding:8px 12px;display:flex;gap:8px;align-items:center;flex-wrap:nowrap;font-family:inherit;font-size:13px;line-height:1.35;border-top:1px solid #2c4a33;direction:rtl';
     var txt = document.createElement('span');
-    txt.textContent = 'האתר מודד שימוש אנונימי (עמודים, מקור הגעה, סוג מכשיר ולחיצות על כפתורי קשר) לשיפור השירות. ללא הקלדות, תוכן אישי או כתובת IP מלאה.';
-    txt.style.cssText = 'flex:1;min-width:240px';
+    txt.textContent = 'מדידת שימוש אנונימית לשיפור האתר, ללא תוכן אישי. ';
+    var pl = document.createElement('a'); pl.href = '/privacy/'; pl.textContent = 'פרטים'; pl.style.cssText = 'color:#8fd14f'; txt.appendChild(pl);
+    txt.style.cssText = 'flex:1;min-width:0';
     var mk = function (label, primary, fn) {
       var b = document.createElement('button'); b.textContent = label;
-      b.style.cssText = 'padding:8px 16px;border-radius:8px;border:1px solid #6f9f5f;cursor:pointer;font-size:14px;' + (primary ? 'background:#8fd14f;color:#0d1f14;font-weight:700;border-color:#8fd14f' : 'background:transparent;color:#eef4ea');
+      b.style.cssText = 'padding:6px 10px;border-radius:8px;border:1px solid #6f9f5f;cursor:pointer;font-size:13px;white-space:nowrap;' + (primary ? 'background:#8fd14f;color:#0d1f14;font-weight:700;border-color:#8fd14f' : 'background:transparent;color:#eef4ea');
       b.addEventListener('click', fn); return b;
     };
     bar.appendChild(txt);
