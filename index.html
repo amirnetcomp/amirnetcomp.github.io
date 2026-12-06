@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600&family=Heebo:wght@500;800;900&display=swap" rel="stylesheet">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"ComputerStore","name":"NETCOMP","url":"https://netcomp.co.il/","telephone":"+972523700790","email":"aviram@netcomp.co.il","foundingDate":"2007","image":"https://netcomp.co.il/img/aviram-portrait.webp","areaServed":["קריית ביאליק","קריית מוצקין","קריית אתא","קריית ים","חיפה","עכו"],"description":"תיקון ומכירת מחשבים, שרתים, Microsoft 365 וגיבויים לעסקים ולבית."}
+{"@context":"https://schema.org","@type":"ComputerStore","name":"NETCOMP","url":"https://netcomp.co.il/","telephone":"+972523700790","email":"aviram@netcomp.co.il","foundingDate":"2007","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:30","closes":"17:00"}],"image":"https://netcomp.co.il/img/aviram-portrait.webp","areaServed":["קריית ביאליק","קריית מוצקין","קריית אתא","קריית ים","חיפה","עכו"],"description":"תיקון ומכירת מחשבים, שרתים, Microsoft 365 וגיבויים לעסקים ולבית."}
 </script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
@@ -394,6 +394,7 @@ footer a{color:#ddd}
    <a class="btn g" href="https://wa.me/972523700790?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20NETCOMP.">וואטסאפ</a>
    <a href="mailto:aviram@netcomp.co.il" style="font-size:20px">aviram@netcomp.co.il</a>
   </div>
+  <p class="hours">שעות פעילות: ימים א׳ עד ה׳, 8:30 עד 17:00</p>
  </div>
 </section>
 </main>
@@ -406,8 +407,7 @@ footer a{color:#ddd}
    <ul>
     <li><a href="/privacy">מדיניות פרטיות</a></li>
     <li><a href="/accessibility">הצהרת נגישות</a></li>
-    <li><a href="#" id="consent">ביטול הסכמה למדידה</a></li>
-    <li><a href="#">תמיכה מרחוק ללקוחות קיימים (Atera)</a></li>
+    <li><a href="#" id="consent" onclick="try{localStorage.removeItem('nc-consent-v1')}catch(e){};location.reload();return false">ביטול הסכמה למדידה</a></li>
    </ul>
   </div>
   <p class="copy">&copy; NETCOMP 2026. כל הזכויות שמורות.</p>
@@ -422,5 +422,7 @@ b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttr
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
 </script>
 <div class="bar" role="group" aria-label="יצירת קשר מהירה"><a class="c" href="tel:+972523700790">התקשרו</a><a href="https://wa.me/972523700790?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20NETCOMP.">וואטסאפ</a></div>
+<script>window.NC_METRICS_ENDPOINT='https://netcomp-metrics.amir-netcomp.workers.dev/e';</script>
+<script src="/nc-metrics.js" defer></script>
 </body>
 </html>
