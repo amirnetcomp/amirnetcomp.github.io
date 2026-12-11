@@ -186,6 +186,23 @@ footer a{color:#ddd}
  .bar a{display:flex;align-items:center;justify-content:center;min-height:56px;font-family:Heebo;font-weight:800;font-size:18px;color:#fff;text-decoration:none}
  .bar a.c{background:var(--green)}
 }
+
+/* Remote support download menu */
+.support-menu{position:relative;flex:none;border:0}
+.support-menu>summary{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 12px;border:2px solid var(--green);background:#fff;color:#185426;font:800 16px/1.1 Heebo,Arial,sans-serif;white-space:nowrap}
+.support-menu>summary:hover,.support-menu[open]>summary{background:#edf6ee}
+.support-icon{width:22px;height:22px;flex:none}
+.support-panel{position:absolute;inset-inline-end:0;top:calc(100% + 8px);width:min(286px,calc(100vw - 36px));max-height:calc(100dvh - 90px);overflow:auto;padding:16px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--green);color:var(--ink);box-shadow:0 8px 30px #0003}
+.support-menu:not([open])>.support-panel{display:none}
+.support-panel p{font-weight:800;line-height:1.2;margin-bottom:8px}
+.support-panel ol{padding-inline-start:26px}
+.support-panel li+li{border-top:1px solid var(--line)}
+.support-panel li a{display:block;min-height:44px;padding:9px 4px;color:#185426;font-weight:700;line-height:26px}
+.support-existing{font-size:13px;text-decoration:none;color:#444;font-weight:600;white-space:nowrap}
+.support-panel small{display:block;margin-top:8px;color:#444;font-size:14px;line-height:1.4}
+@media (min-width:861px) and (max-width:1050px){.hd{gap:14px}.hd nav ul{gap:14px;font-size:15px}.hd .tel{padding:8px 12px;font-size:17px}}
+@media (max-width:860px){.support-menu{position:static;margin-inline-start:auto}.support-panel{inset-inline-end:18px;top:calc(100% + 6px)}.support-menu>summary{padding:0 8px}.support-icon{width:19px;height:19px}}
+@media (max-width:340px){.support-menu>summary{gap:5px;font-size:15px}}
 </style>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -208,6 +225,20 @@ footer a{color:#ddd}
    </ul>
   </nav>
   <a class="tel" href="tel:+972523700790" aria-label="התקשרו אלינו 052-3700790">052-3700790</a>
+  <details class="support-menu" id="remote-support-downloads">
+   <summary><svg class="support-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="m5.6 5.6 3.6 3.6m5.6 5.6 3.6 3.6m0-12.8-3.6 3.6m-5.6 5.6-3.6 3.6"/></svg>גלגל הצלה</summary>
+   <div class="support-panel">
+    <p>הורדה לתמיכה מרחוק</p>
+    <ol>
+     <li><a href="https://anydesk.com/en/downloads/windows"><bdi>AnyDesk</bdi></a></li>
+     <li><a href="https://www.teamviewer.com/en/solutions/use-cases/quicksupport/"><bdi>TeamViewer QuickSupport</bdi></a></li>
+     <li><a href="https://www.ultraviewer.net/en/download.html"><bdi>UltraViewer</bdi></a></li>
+     <li><a href="https://github.com/rustdesk/rustdesk/releases"><bdi>RustDesk</bdi></a></li>
+     <li><a href="https://app.atera.com/api/utils/agent-install/windows/?cid=75&amp;aeid=5de08654183e4a7cbe9366417f858e3e"><bdi>Atera</bdi> <span class="support-existing">סוכן ניהול ללקוחות <bdi>Windows</bdi></span></a></li>
+    </ol>
+    <small>התקינו Atera רק בהנחיית נטקומפ. אפשרו חיבור מרחוק רק לטכנאי שאתם מכירים ובוטחים בו.</small>
+   </div>
+  </details>
   <button class="burger" aria-label="פתיחת תפריט" aria-expanded="false" aria-controls="nav" id="bg">&#9776;</button>
  </div>
 </header>
@@ -406,6 +437,10 @@ footer a{color:#ddd}
 (function(){var b=document.getElementById('bg'),n=document.getElementById('nav');
 b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);});
 n.addEventListener('click',function(e){if(e.target.tagName==='A'){n.classList.remove('open');b.setAttribute('aria-expanded','false');}});})();
+
+(function(){var d=document.getElementById('remote-support-downloads'),s=d.querySelector('summary');
+d.addEventListener('keydown',function(e){if(e.key==='Escape'&&d.open){e.preventDefault();d.open=false;s.focus();}});
+document.addEventListener('click',function(e){if(d.open&&!d.contains(e.target)){d.open=false;}});})();
 </script>
 <div class="bar" role="group" aria-label="יצירת קשר מהירה"><a class="c" href="tel:+972523700790">התקשרו</a><a href="https://wa.me/972523700790?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A0%D7%99%20%D7%A4%D7%95%D7%A0%D7%94%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20NETCOMP.">וואטסאפ</a></div>
 <script>window.NC_METRICS_ENDPOINT='https://netcomp-metrics.amir-netcomp.workers.dev/e';</script>
